@@ -6,7 +6,13 @@
 
 ## Стек
 
-Python + pygame
+- Python 3.11 — основной язык реализации.
+- NumPy — работа с массивами игровых уровней.
+- Pygame — интерактивная визуализация сгенерированных карт.
+- Matplotlib — сохранение изображений и сравнительных графиков.
+- Pandas — сбор и анализ статистики.
+- Pytest — автоматическое тестирование.
+- Ruff — проверка качества кода.
 
 ## Что нужно сдать
 
@@ -20,20 +26,21 @@ Python + pygame
 ## Структура (вариант Python)
 
 ```
-src/pcg/bsp.py        генератор 1: BSP-подземелье
-src/pcg/cellular.py   генератор 2: клеточные автоматы (пещеры)
-src/pcg/validator.py  BFS: проходимость старт→финиш, доля достижимых клеток
-src/pcg/stats.py      статистика по 100 уровням → results/stats.csv
-src/pcg/render.py     PNG-визуализация 10 уровней (или pygame-просмотр)
-src/pcg/compare.py    сравнительный график трёх вариантов генерации
+src/pcg/
+    bsp.py        BSP-генератор подземелий
+    cellular.py   Генератор пещер на клеточных автоматах
+    validator.py  BFS-валидатор проходимости
+    stats.py      Статистика по 100 уровням
+    render.py     PNG-визуализация уровней через Matplotlib
+    viewer.py     Интерактивный просмотрщик Pygame
+    compare.py    Сравнительный график генераторов
 
 results/
-    levels/           PNG-файлы сгенерированных уровней
-    stats_bsp.csv     статистика BSP
-    stats_ca.csv      статистика улучшенного CA
-    stats_ca_before_fix.csv  статистика исходного CA
-    comparison.csv    сводная таблица
-    comparison.png    сравнительный график
+    levels/       10 BSP и 10 CA изображений
+    stats_bsp.csv Статистика BSP
+    stats_ca.csv  Статистика улучшенного CA
+    comparison.csv Сводная таблица
+    comparison.png Сравнительный график
 ```
 
 ```bash
@@ -53,6 +60,15 @@ python -m pcg.compare
 # Проверки
 ruff check .
 python -m pytest -v
+
+## Интерактивная визуализация Pygame
+
+Для просмотра сгенерированных уровней предусмотрен интерактивный просмотрщик.
+
+Запуск BSP:
+
+```powershell
+python -m pcg.viewer --gen bsp --seed 7
 ```
 
 

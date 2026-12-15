@@ -3,8 +3,9 @@
 .DEFAULT_GOAL := help
 PYTHON ?= python
 GEN ?= bsp
+SEED ?= 0
 
-.PHONY: help install precommit render stats lint format test check clean
+.PHONY: help install precommit render view stats lint format test check clean
 
 # ---------- Установка ----------
 install: ## Установить зависимости (pip install -r requirements.txt)
@@ -16,6 +17,9 @@ precommit: ## Установить git-хуки pre-commit
 # ---------- Запуск ----------
 render: ## Отрисовать 10 уровней в results/levels/ (GEN=bsp|ca)
 	$(PYTHON) -m pcg.render --gen $(GEN) --seeds 10
+
+view: ## Открыть интерактивный просмотрщик Pygame (GEN=bsp|ca, SEED=0)
+	$(PYTHON) -m pcg.viewer --gen $(GEN) --seed $(SEED)
 
 stats: ## Посчитать статистику по 100 уровням (GEN=bsp|ca)
 	$(PYTHON) -m pcg.stats --gen $(GEN) --n 100
