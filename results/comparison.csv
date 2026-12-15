@@ -1,0 +1,4 @@
+﻿generator,playable_percent,floor_ratio_mean,floor_ratio_std,reach_ratio_mean,gen_ms_mean,gen_ms_std,path_len_mean
+BSP,100.0,0.3655,0.0413,1.0,0.1585,0.0271,101.21
+CA_before,93.0,0.5914,0.0338,0.9017,1.1666,0.0757,85.26
+CA_after,100.0,0.5825,0.0387,1.0,6.9162,1.8195,92.14
