@@ -13,3 +13,10 @@ def test_determinism():
 def test_bsp_playable_mostly():
     ok = sum(is_playable(bsp.generate(seed=s)) for s in range(20))
     assert ok >= 15
+
+def test_cellular_playable_all():
+    ok = sum(
+        is_playable(cellular.generate(seed=s))
+        for s in range(100)
+    )
+    assert ok == 100
